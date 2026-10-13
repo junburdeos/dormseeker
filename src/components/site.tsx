@@ -74,7 +74,7 @@ export function SampleBadge() {
 
 export function Availability({ slots }: { slots: number }) {
   return slots > 0 ? (
-    <span className="rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-semibold text-success">{slots} slot{slots > 1 ? "s" : ""} available</span>
+    <span className="whitespace-nowrap rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-semibold text-success">{slots} slot{slots > 1 ? "s" : ""} available</span>
   ) : (
     <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">Fully occupied</span>
   );
