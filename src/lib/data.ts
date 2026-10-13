@@ -52,7 +52,7 @@ export const SEED_USERS: User[] = [
 ];
 
 const rules = ["No smoking inside rooms", "Curfew at 10:00 PM", "Visitors allowed until 8:00 PM", "Keep common areas clean"];
-const pick = (i: number): string[] => [IMAGES[i % 4], IMAGES[(i + 1) % 4], IMAGES[(i + 2) % 4], IMAGES[(i + 3) % 4]];
+const pick = (i: number): string[] => [0, 1, 2, 3].map((k) => IMAGES[(i + k) % 4] as string);
 
 export const SEED_LISTINGS: Listing[] = [
   { id: "l1", name: "Sunrise Boarding House", city: "Manila", address: "1023 P. Noval St., Sampaloc, Manila", nearby: "University of Santo Tomas", price: 4500, roomType: "Shared Room", capacity: 4, slots: 2, amenities: ["Wi-Fi", "CCTV", "Laundry", "Water Included"], rules, description: "Walking distance to UST with a quiet study area and 24/7 security.", images: pick(0), lat: 14.6096, lng: 120.9897, ownerId: "o1", status: "approved", createdAt: now - 2 * day },
