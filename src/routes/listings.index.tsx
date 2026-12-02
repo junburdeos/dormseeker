@@ -18,10 +18,12 @@ export const Route = createFileRoute("/listings/")({
   validateSearch: schema,
   head: () => ({
     meta: [
-      { title: "Browse Boarding Houses — Boarding House Finder" },
+      { title: "Browse Boarding Houses — Dorm Seeker" },
       { name: "description", content: "Filter boarding houses by budget, location, room type and amenities." },
-      { property: "og:title", content: "Browse Boarding Houses" },
+      { property: "og:title", content: "Browse Boarding Houses — Dorm Seeker" },
       { property: "og:description", content: "Filter boarding houses by budget, location, room type and amenities." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Listings,

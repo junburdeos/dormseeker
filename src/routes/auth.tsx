@@ -9,10 +9,12 @@ export const Route = createFileRoute("/auth")({
   validateSearch: z.object({ mode: z.enum(["login", "register"]).optional(), redirect: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "Login or Register — Boarding House Finder" },
+      { title: "Login or Register — Dorm Seeker" },
       { name: "description", content: "Log in or create an account to save boarding houses or list your property." },
-      { property: "og:title", content: "Login or Register" },
-      { property: "og:description", content: "Access your Boarding House Finder account." },
+      { property: "og:title", content: "Login or Register — Dorm Seeker" },
+      { property: "og:description", content: "Access your Dorm Seeker account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Auth,

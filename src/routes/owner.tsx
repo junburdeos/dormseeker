@@ -10,10 +10,12 @@ import { AMENITIES, IMAGES, ROOM_TYPES, peso, type Listing } from "@/lib/data";
 export const Route = createFileRoute("/owner")({
   head: () => ({
     meta: [
-      { title: "Owner Dashboard — Boarding House Finder" },
+      { title: "Owner Dashboard — Dorm Seeker" },
       { name: "description", content: "Add and manage your boarding house listings." },
-      { property: "og:title", content: "Owner Dashboard" },
+      { property: "og:title", content: "Owner Dashboard — Dorm Seeker" },
       { property: "og:description", content: "Add and manage your boarding house listings." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => <RequireRole role="owner"><Owner /></RequireRole>,

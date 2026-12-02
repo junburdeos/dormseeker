@@ -9,10 +9,12 @@ import { peso } from "@/lib/data";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "My Dashboard — Boarding House Finder" },
+      { title: "My Dashboard — Dorm Seeker" },
       { name: "description", content: "Your profile and saved boarding houses." },
-      { property: "og:title", content: "My Dashboard" },
+      { property: "og:title", content: "My Dashboard — Dorm Seeker" },
       { property: "og:description", content: "Your profile and saved boarding houses." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => <RequireRole role="user"><Dashboard /></RequireRole>,

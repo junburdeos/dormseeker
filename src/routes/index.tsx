@@ -9,10 +9,12 @@ import { ROOM_TYPES } from "@/lib/data";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Boarding House Finder — Find Your Perfect Place to Stay" },
+      { title: "Dorm Seeker — Find Your Perfect Place to Stay" },
       { name: "description", content: "Search boarding houses near Philippine schools and workplaces by location, budget and room type." },
-      { property: "og:title", content: "Boarding House Finder" },
+      { property: "og:title", content: "Dorm Seeker — Find Your Perfect Place to Stay" },
       { property: "og:description", content: "Find Your Perfect Place to Stay — boarding houses near schools and workplaces." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

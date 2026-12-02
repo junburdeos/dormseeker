@@ -21,7 +21,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2 font-extrabold text-primary">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground"><Home className="h-5 w-5" /></span>
-          <span className="text-foreground">Boarding House <span className="text-primary">Finder</span></span>
+          <span className="text-foreground">Dorm <span className="text-primary">Seeker</span></span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
           {links}
@@ -61,7 +61,7 @@ export function Footer() {
   return (
     <footer className="mt-20 border-t bg-card">
       <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted-foreground">
-        <p className="font-semibold text-foreground">Boarding House Finder</p>
+        <p className="font-semibold text-foreground">Dorm Seeker</p>
         <p className="mt-1">Prototype for demonstration only. All listings, owners and contact details are sample data, not verified real properties.</p>
       </div>
     </footer>

@@ -10,10 +10,12 @@ import { peso } from "@/lib/data";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin Dashboard — Boarding House Finder" },
+      { title: "Admin Dashboard — Dorm Seeker" },
       { name: "description", content: "Review listings and manage user accounts." },
-      { property: "og:title", content: "Admin Dashboard" },
+      { property: "og:title", content: "Admin Dashboard — Dorm Seeker" },
       { property: "og:description", content: "Review listings and manage user accounts." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => <RequireRole role="admin"><Admin /></RequireRole>,

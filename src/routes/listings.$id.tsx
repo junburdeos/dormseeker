@@ -9,10 +9,12 @@ import { peso } from "@/lib/data";
 export const Route = createFileRoute("/listings/$id")({
   head: () => ({
     meta: [
-      { title: "Boarding House Details — Boarding House Finder" },
+      { title: "Boarding House Details — Dorm Seeker" },
       { name: "description", content: "Photos, rent, amenities, house rules and owner contact for this boarding house." },
-      { property: "og:title", content: "Boarding House Details" },
+      { property: "og:title", content: "Boarding House Details — Dorm Seeker" },
       { property: "og:description", content: "Photos, rent, amenities, house rules and owner contact." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Detail,
