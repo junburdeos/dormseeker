@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, Upload } from "lucide-react";
+import { Plus, Pencil, Trash2, Upload, X } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { RequireRole } from "@/components/guard";
 import { StatusPill } from "@/components/site";
@@ -64,7 +64,18 @@ function Owner() {
 
 function ListingForm({ initial, onSave, onCancel }: { initial: Listing; onSave: (l: Listing) => void; onCancel: () => void }) {
   const [l, setL] = useState<Listing>(initial);
+  const [otherAmenity, setOtherAmenity] = useState("");
+  const [showOtherAmenity, setShowOtherAmenity] = useState(false);
   const up = (p: Partial<Listing>) => setL({ ...l, ...p });
+  const addOtherAmenity = () => {
+    const value = otherAmenity.trim();
+    if (!value) return;
+    const amenity = AMENITIES.find((known) => known.toLowerCase() === value.toLowerCase()) ?? value;
+    if (!l.amenities.some((existing) => existing.toLowerCase() === amenity.toLowerCase())) {
+      up({ amenities: [...l.amenities, amenity] });
+    }
+    setOtherAmenity("");
+  };
 
   const onFiles = (files: FileList | null) => {
     if (!files) return;
@@ -98,7 +109,38 @@ function ListingForm({ initial, onSave, onCancel }: { initial: Listing; onSave: 
             const on = l.amenities.includes(a);
             return <button type="button" key={a} onClick={() => up({ amenities: on ? l.amenities.filter((x) => x !== a) : [...l.amenities, a] })} className={`rounded-full border px-3 py-1 text-xs font-semibold ${on ? "border-primary bg-primary text-primary-foreground" : "bg-card"}`}>{a}</button>;
           })}
+          <button type="button" aria-expanded={showOtherAmenity} onClick={() => setShowOtherAmenity((open) => !open)} className={`rounded-full border px-3 py-1 text-xs font-semibold ${showOtherAmenity ? "border-primary bg-primary text-primary-foreground" : "bg-card"}`}>
+            Other
+          </button>
         </div>
+        {showOtherAmenity && (
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <input
+              aria-label="Custom amenity"
+              className="field flex-1"
+              placeholder="Enter an amenity not listed"
+              value={otherAmenity}
+              onChange={(e) => setOtherAmenity(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addOtherAmenity(); } }}
+            />
+            <button type="button" className="btn btn-outline" disabled={!otherAmenity.trim()} onClick={addOtherAmenity}>Add amenity</button>
+          </div>
+        )}
+        {l.amenities.some((amenity) => !AMENITIES.some((known) => known === amenity)) && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {l.amenities.filter((amenity) => !AMENITIES.some((known) => known === amenity)).map((amenity) => (
+              <button
+                type="button"
+                key={amenity}
+                aria-label={`Remove custom amenity ${amenity}`}
+                onClick={() => up({ amenities: l.amenities.filter((item) => item !== amenity) })}
+                className="inline-flex items-center gap-1 rounded-full border border-primary bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground"
+              >
+                {amenity}<X aria-hidden="true" className="h-3 w-3" />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <div className="md:col-span-2">
         <p className="mb-2 text-sm font-semibold">Photos</p>
