@@ -84,7 +84,7 @@ function Admin() {
                     <p className="text-sm">{peso(l.price)}/mo · {l.roomType}</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {l.status === "approved" && <Link to="/listings/$id" params={{ id: l.id }} className="btn btn-ghost">View</Link>}
+                    <Link to="/listings/$id" params={{ id: l.id }} className="btn btn-ghost">View</Link>
                     {l.status !== "approved" && <button className="btn btn-primary" onClick={() => { saveListing(approveListing(l)); toast.success("Listing approved"); }}><Check className="h-4 w-4" /> Approve</button>}
                     {l.status !== "rejected" && <button className="btn btn-outline" onClick={() => { setRejectingListingId(l.id); setRejectionReason(""); }}><X className="h-4 w-4" /> Reject</button>}
                     <button className="btn btn-ghost text-destructive" aria-label="Remove" onClick={() => { if (confirm("Remove this listing permanently?")) { removeListing(l.id); toast("Listing removed"); } }}><Trash2 className="h-4 w-4" /></button>
