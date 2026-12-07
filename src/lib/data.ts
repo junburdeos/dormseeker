@@ -28,6 +28,7 @@ export interface Listing {
   lng: number;
   ownerId: string;
   status: Status;
+  rejectionReason?: string;
   createdAt: number;
 }
 

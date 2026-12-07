@@ -6,6 +6,7 @@ import { useStore } from "@/lib/store";
 import { RequireRole } from "@/components/guard";
 import { StatusPill } from "@/components/site";
 import { AMENITIES, IMAGES, ROOM_TYPES, peso, type Listing } from "@/lib/data";
+import { prepareListingForReview } from "@/lib/listing-review";
 
 export const Route = createFileRoute("/owner")({
   head: () => ({
@@ -48,6 +49,12 @@ function Owner() {
             <div className="flex-1">
               <div className="flex items-center gap-2"><p className="font-bold">{l.name}</p><StatusPill s={l.status} /></div>
               <p className="text-sm text-muted-foreground">{l.address}</p>
+              {l.status === "rejected" && (
+                <div role="note" className="mt-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm">
+                  <p className="font-semibold text-destructive">Admin feedback</p>
+                  <p className="mt-1">{l.rejectionReason ?? "No reason was provided. Edit your listing and submit it for review again."}</p>
+                </div>
+              )}
               <p className="text-sm"><span className="font-bold text-primary">{peso(l.price)}</span>/mo · {l.roomType} · {l.slots} slot(s)</p>
             </div>
             <div className="flex gap-2">
@@ -89,7 +96,7 @@ function ListingForm({ initial, onSave, onCancel }: { initial: Listing; onSave: 
   return (
     <form className="card mt-6 grid gap-4 p-6 md:grid-cols-2" onSubmit={(e) => {
       e.preventDefault();
-      onSave({ ...l, id: l.id || "l" + Date.now(), createdAt: l.createdAt || Date.now(), status: "pending", images: l.images.length ? l.images : IMAGES });
+      onSave(prepareListingForReview({ ...l, id: l.id || "l" + Date.now(), createdAt: l.createdAt || Date.now(), images: l.images.length ? l.images : IMAGES }));
     }}>
       <h2 className="text-xl font-bold md:col-span-2">{initial.id ? "Edit listing" : "New listing"}</h2>
       <Field label="Property name"><input required className="field" value={l.name} onChange={(e) => up({ name: e.target.value })} /></Field>
