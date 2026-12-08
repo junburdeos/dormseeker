@@ -8,7 +8,7 @@ interface State {
   currentUserId: string | null;
 }
 
-const KEY = "bhf-prototype-v1";
+const KEY = "bhf-prototype-v2-cabadbaran";
 const initial: State = { users: SEED_USERS, listings: SEED_LISTINGS, favorites: { u1: ["l2"] }, currentUserId: null };
 
 interface Store extends State {
